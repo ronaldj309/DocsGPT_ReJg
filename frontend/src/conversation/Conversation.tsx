@@ -1,0 +1,543 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
+
+import userService from '../api/services/userService';
+import SharedAgentCard from '../agents/SharedAgentCard';
+import { Agent } from '../agents/types';
+import ArtifactSidebar from '../components/ArtifactSidebar';
+import MessageInput from '../components/MessageInput';
+import { useMediaQuery } from '../hooks';
+import Hero, { HeroSuggestions } from '../Hero';
+import {
+  selectConversationId,
+  selectSelectedAgent,
+  selectToken,
+  setSelectedAgent,
+} from '../preferences/preferenceSlice';
+import { AppDispatch } from '../store';
+import { handleSendFeedback } from './conversationHandlers';
+import ConversationMessages from './ConversationMessages';
+import { FEEDBACK, Query } from './conversationModels';
+import { ToolCallsType } from './types';
+import {
+  addQuery,
+  fetchAnswer,
+  loadConversation,
+  resendQuery,
+  resetConversation,
+  selectQueries,
+  selectStatus,
+  submitToolActions,
+  updateQuery,
+} from './conversationSlice';
+import { selectCompletedAttachments } from '../upload/uploadSlice';
+import { buildObsidianNotesFromQuery } from '../obsidian/formatResponseParts';
+import { writeObsidianNotes } from '../obsidian/obsidianApi';
+import {
+  getObsidianSession,
+  setObsidianSession,
+} from '../obsidian/obsidianStorage';
+
+export default function Conversation() {
+  const { t } = useTranslation();
+  const { isMobile } = useMediaQuery();
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
+  const params = useParams<{
+    conversationId?: string;
+    agentId?: string;
+  }>();
+  const urlConversationId = params.conversationId;
+  const urlAgentId = params.agentId;
+  // ``new`` is treated as empty-chat intent, not a real id to fetch.
+  const isNewChatRoute =
+    urlConversationId === undefined || urlConversationId === 'new';
+
+  const token = useSelector(selectToken);
+  const queries = useSelector(selectQueries);
+  const status = useSelector(selectStatus);
+  const conversationId = useSelector(selectConversationId);
+  const selectedAgent = useSelector(selectSelectedAgent);
+  const completedAttachments = useSelector(selectCompletedAttachments);
+  // Avoid writing the same Obsidian turn twice
+  const lastObsidianWriteKey = useRef<string | null>(null);
+
+  const [lastQueryReturnedErr, setLastQueryReturnedErr] =
+    useState<boolean>(false);
+
+  // URL → state. Thunk short-circuits when Redux already matches.
+  useEffect(() => {
+    if (isNewChatRoute) {
+      // Skip when nothing to reset; avoids wiping the in-flight stream
+      // during the null → assigned-id replace below.
+      if (conversationId !== null) {
+        dispatch(resetConversation());
+      }
+      return;
+    }
+    if (urlConversationId && urlConversationId !== conversationId) {
+      dispatch(loadConversation({ id: urlConversationId }))
+        .unwrap()
+        .then((result) => {
+          if (result.stale) return;
+          if (result.data === null) {
+            navigate('/c/new', { replace: true });
+          }
+        })
+        .catch(() => navigate('/c/new', { replace: true }));
+    }
+  }, [urlConversationId, isNewChatRoute]);
+
+  // Agent context follows the URL. ``cancelled`` covers two races:
+  // the user switches agents before the fetch resolves, or leaves the
+  // agent route entirely; either way the late dispatch must be dropped.
+  useEffect(() => {
+    let cancelled = false;
+    if (urlAgentId) {
+      if (selectedAgent?.id !== urlAgentId) {
+        userService
+          .getAgent(urlAgentId, token)
+          .then((response) => (response.ok ? response.json() : null))
+          .then((agent: Agent | null) => {
+            if (cancelled) return;
+            if (agent) dispatch(setSelectedAgent(agent));
+          })
+          .catch((err) => {
+            if (!cancelled) console.error('Failed to load agent:', err);
+          });
+      }
+    } else if (selectedAgent !== null) {
+      dispatch(setSelectedAgent(null));
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [urlAgentId, token]);
+
+  // State → URL. ``replace`` so Back doesn't return to /c/new and
+  // reset the just-streamed chat.
+  useEffect(() => {
+    if (!isNewChatRoute || !conversationId) return;
+    const target = urlAgentId
+      ? `/agents/${urlAgentId}/c/${conversationId}`
+      : `/c/${conversationId}`;
+    navigate(target, { replace: true });
+  }, [conversationId, isNewChatRoute, urlAgentId]);
+
+  const handleToolAction = useCallback(
+    (callId: string, decision: 'approved' | 'denied', comment?: string) => {
+      dispatch(
+        submitToolActions({
+          toolActions: [{ call_id: callId, decision, comment }],
+        }),
+      );
+    },
+    [dispatch],
+  );
+
+  const lastAutoOpenedArtifactId = useRef<string | null>(null);
+  const didInitArtifactAutoOpen = useRef(false);
+  const prevConversationId = useRef<string | null>(conversationId);
+
+  const [openArtifact, setOpenArtifact] = useState<{
+    id: string;
+    toolName: string;
+  } | null>(null);
+
+  const [conversationMountKey, setConversationMountKey] = useState(0);
+  const [prevMountConversationId, setPrevMountConversationId] = useState<
+    string | null
+  >(conversationId);
+  if (prevMountConversationId !== conversationId) {
+    const isServerAssignedId =
+      prevMountConversationId === null &&
+      conversationId !== null &&
+      isNewChatRoute;
+    setPrevMountConversationId(conversationId);
+    if (!isServerAssignedId) setConversationMountKey((k) => k + 1);
+  }
+
+  useEffect(() => {
+    const prevId = prevConversationId.current;
+    // Don't reset when the backend assigns the conversation id mid-stream (null -> id)
+    const isServerAssignedId =
+      prevId === null && conversationId !== null && status === 'loading';
+
+    if (!isServerAssignedId && prevId !== conversationId) {
+      setOpenArtifact(null);
+      lastAutoOpenedArtifactId.current = null;
+    }
+
+    prevConversationId.current = conversationId;
+  }, [conversationId, status]);
+
+  const handleFetchAnswer = useCallback(
+    ({ question, index }: { question: string; index?: number }) => {
+      dispatch(fetchAnswer({ question, indx: index }));
+    },
+    [dispatch, selectedAgent],
+  );
+
+  const handleQuestion = useCallback(
+    ({
+      question,
+      isRetry = false,
+      index = undefined,
+    }: {
+      question: string;
+      isRetry?: boolean;
+      index?: number;
+    }) => {
+      const trimmedQuestion = question.trim();
+      if (trimmedQuestion === '') return;
+
+      const filesAttached = completedAttachments
+        .filter((a) => a.id)
+        .map((a) => ({ id: a.id as string, fileName: a.fileName }));
+
+      if (index !== undefined) {
+        dispatch(
+          resendQuery({
+            index,
+            prompt: trimmedQuestion,
+            keepIdempotencyKey: isRetry,
+          }),
+        );
+        handleFetchAnswer({ question: trimmedQuestion, index });
+      } else {
+        if (!isRetry)
+          dispatch(
+            addQuery({
+              prompt: trimmedQuestion,
+              attachments: filesAttached,
+            }),
+          );
+        handleFetchAnswer({ question: trimmedQuestion, index });
+      }
+    },
+    [dispatch, handleFetchAnswer, completedAttachments],
+  );
+
+  const handleFeedback = (query: Query, feedback: FEEDBACK, index: number) => {
+    const prevFeedback = query.feedback;
+    dispatch(updateQuery({ index, query: { feedback } }));
+    handleSendFeedback(
+      query.prompt,
+      query.response!,
+      feedback,
+      conversationId as string,
+      index,
+      token,
+    ).catch(() =>
+      handleSendFeedback(
+        query.prompt,
+        query.response!,
+        feedback,
+        conversationId as string,
+        index,
+        token,
+      ).catch(() =>
+        dispatch(updateQuery({ index, query: { feedback: prevFeedback } })),
+      ),
+    );
+  };
+
+  const handleQuestionSubmission = (
+    question?: string,
+    updated?: boolean,
+    indx?: number,
+  ) => {
+    if (updated === true) {
+      handleQuestion({ question: question as string, index: indx });
+    } else if (question && status !== 'loading') {
+      if (lastQueryReturnedErr && queries.length > 0) {
+        const retryIndex = queries.length - 1;
+        // Different prompt = new logical action, fresh idempotency key.
+        const prevPrompt = queries[retryIndex].prompt;
+        const isSamePrompt = prevPrompt === question;
+        if (!isSamePrompt) {
+          dispatch(
+            updateQuery({
+              index: retryIndex,
+              query: {
+                prompt: question,
+              },
+            }),
+          );
+        }
+        handleQuestion({
+          question,
+          isRetry: isSamePrompt,
+          index: retryIndex,
+        });
+      } else {
+        handleQuestion({
+          question,
+        });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (queries.length) {
+      const last = queries[queries.length - 1];
+      if (last.error) setLastQueryReturnedErr(true);
+      if (last.response) setLastQueryReturnedErr(false);
+    }
+  }, [queries]);
+
+  // DocsGPT_ReJg: optional Obsidian write-back only when user explicitly linked a folder.
+  // Never blocks or changes normal chat — failures are logged only.
+  useEffect(() => {
+    if (status !== 'idle' && status !== 'failed') return;
+    let session;
+    try {
+      session = getObsidianSession();
+    } catch {
+      return;
+    }
+    if (!session?.writeOnComplete || !session.vaultPath || !session.folderName) {
+      return;
+    }
+    if (!queries.length) return;
+    const last = queries[queries.length - 1];
+    // Need at least a response or error or thought to write something useful
+    if (!last.response && !last.thought && !last.tool_calls?.length && !last.error) {
+      return;
+    }
+    const writeKey = `${session.vaultPath}::${session.folderName}::${last.prompt}::${last.response?.length ?? 0}::${last.thought?.length ?? 0}`;
+    if (lastObsidianWriteKey.current === writeKey) return;
+    lastObsidianWriteKey.current = writeKey;
+
+    // Turn number for appended sections (1, 2, 3… across this linked session)
+    const turn = (session.turnsWritten ?? 0) + 1;
+    const notes = buildObsidianNotesFromQuery(last, { turn });
+
+    void writeObsidianNotes(session.vaultPath, session.folderName, notes, {
+      mode: 'append',
+    })
+      .then((result) => {
+        console.info(
+          '[Obsidian] appended turn',
+          turn,
+          result.written?.map((w) => w.title),
+        );
+        // Keep session active; bump turn counter for the next follow-up
+        try {
+          setObsidianSession({
+            ...session,
+            writeOnComplete: true,
+            turnsWritten: turn,
+          });
+        } catch {
+          // ignore storage errors
+        }
+      })
+      .catch((err) => {
+        console.error('[Obsidian] failed to write notes', err);
+        // Allow retry on next status change; chat is unaffected
+        lastObsidianWriteKey.current = null;
+      });
+  }, [status, queries]);
+
+  useEffect(() => {
+    // Avoid auto-opening an artifact from existing conversation history on first mount.
+    if (!didInitArtifactAutoOpen.current) {
+      didInitArtifactAutoOpen.current = true;
+      return;
+    }
+
+    const isNotesOrTodoTool = (toolName?: string) => {
+      const t = (toolName ?? '').toLowerCase();
+      return t === 'notes' || t === 'todo_list' || t === 'todo';
+    };
+
+    const findLatestCompletedArtifactCall = (
+      items: Query[],
+    ): ToolCallsType | null => {
+      for (let i = items.length - 1; i >= 0; i -= 1) {
+        const calls = items[i].tool_calls ?? [];
+        for (let j = calls.length - 1; j >= 0; j -= 1) {
+          const call = calls[j];
+          if (call.artifact_id && call.status === 'completed') return call;
+        }
+      }
+      return null;
+    };
+
+    const latest = findLatestCompletedArtifactCall(queries);
+    if (!latest?.artifact_id) return;
+    if (!isNotesOrTodoTool(latest.tool_name)) return;
+    if (latest.artifact_id === lastAutoOpenedArtifactId.current) return;
+
+    lastAutoOpenedArtifactId.current = latest.artifact_id;
+    setOpenArtifact({
+      id: latest.artifact_id,
+      toolName: latest.tool_name,
+    });
+  }, [queries]);
+
+  const handleOpenArtifact = useCallback(
+    (artifact: { id: string; toolName: string }) => {
+      lastAutoOpenedArtifactId.current = artifact.id;
+      setOpenArtifact(artifact);
+    },
+    [],
+  );
+
+  const handleCloseArtifact = useCallback(() => setOpenArtifact(null), []);
+
+  const isSplitArtifactOpen = !isMobile && openArtifact !== null;
+  const isEmptyChat = queries.length === 0;
+
+  const inputColumnClass = isSplitArtifactOpen
+    ? 'max-w-325'
+    : 'max-w-325 md:w-9/12 lg:w-8/12 xl:w-8/12 2xl:w-6/12';
+
+  // DocsGPT_ReJg empty front page:
+  // logo (or agent card) → large input (primary, vertically centered) → suggestion chips
+  if (isEmptyChat) {
+    return (
+      <div className="bg-background flex min-h-[calc(100dvh-4rem)] w-full flex-col lg:min-h-screen">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-3 py-8 sm:px-6 sm:py-10 lg:max-w-4xl">
+          {selectedAgent ? (
+            <div className="mb-4 flex w-full items-center justify-center">
+              <SharedAgentCard
+                agent={selectedAgent}
+                onEdit={
+                  selectedAgent.id
+                    ? () =>
+                        navigate(
+                          selectedAgent.agent_type === 'workflow'
+                            ? `/agents/workflow/edit/${selectedAgent.id}`
+                            : `/agents/edit/${selectedAgent.id}`,
+                        )
+                    : undefined
+                }
+              />
+            </div>
+          ) : (
+            <Hero />
+          )}
+
+          <div className="mt-6 w-full sm:mt-8">
+            <MessageInput
+              key={`empty-${conversationMountKey}`}
+              onSubmit={(text) => {
+                handleQuestionSubmission(text);
+              }}
+              loading={status === 'loading'}
+              showSourceButton={!selectedAgent}
+              showToolButton={!selectedAgent}
+              size="large"
+            />
+          </div>
+
+          {!selectedAgent && (
+            <div className="mt-5 w-full sm:mt-6">
+              <HeroSuggestions handleQuestion={handleQuestion} />
+            </div>
+          )}
+        </div>
+
+        <p className="text-muted-foreground hidden w-full shrink-0 bg-transparent px-4 pb-4 text-center text-xs md:block">
+          {t('tagline')}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full">
+      <div
+        className={`flex h-full min-h-0 flex-col transition-all ${
+          isSplitArtifactOpen ? 'w-[60%] px-6' : 'w-full'
+        }`}
+      >
+        <div className="relative min-h-0 flex-1">
+          <ConversationMessages
+            key={conversationMountKey}
+            handleQuestion={handleQuestion}
+            handleQuestionSubmission={handleQuestionSubmission}
+            handleFeedback={handleFeedback}
+            queries={queries}
+            status={status}
+            showHeroOnEmpty={false}
+            onOpenArtifact={handleOpenArtifact}
+            onToolAction={handleToolAction}
+            isSplitView={isSplitArtifactOpen}
+            agentId={selectedAgent?.id}
+            headerContent={
+              selectedAgent ? (
+                <div className="flex w-full items-center justify-center py-4">
+                  <SharedAgentCard
+                    agent={selectedAgent}
+                    onEdit={
+                      selectedAgent.id
+                        ? () =>
+                            navigate(
+                              selectedAgent.agent_type === 'workflow'
+                                ? `/agents/workflow/edit/${selectedAgent.id}`
+                                : `/agents/edit/${selectedAgent.id}`,
+                            )
+                        : undefined
+                    }
+                  />
+                </div>
+              ) : undefined
+            }
+          />
+          <div
+            className={`from-background pointer-events-none absolute bottom-0 left-1/2 h-6 w-full -translate-x-1/2 rounded-t-2xl bg-linear-to-t to-transparent bg-clip-content px-2 ${inputColumnClass}`}
+          />
+        </div>
+
+        <div
+          className={`bg-opacity-0 z-3 flex h-auto w-full flex-col items-end self-center rounded-2xl py-1 ${inputColumnClass}`}
+        >
+          <div className="flex w-full items-center rounded-full px-2">
+            <MessageInput
+              key={conversationMountKey}
+              onSubmit={(text) => {
+                handleQuestionSubmission(text);
+              }}
+              loading={status === 'loading'}
+              showSourceButton={selectedAgent ? false : true}
+              showToolButton={selectedAgent ? false : true}
+            />
+          </div>
+
+          <p className="text-muted-foreground hidden w-full self-center bg-transparent py-2 text-center text-xs md:inline">
+            {t('tagline')}
+          </p>
+        </div>
+      </div>
+
+      {isSplitArtifactOpen && (
+        <div className="h-full min-h-0 w-[40%]">
+          <ArtifactSidebar
+            variant="split"
+            isOpen={true}
+            onClose={handleCloseArtifact}
+            artifactId={openArtifact?.id ?? null}
+            toolName={openArtifact?.toolName}
+            conversationId={conversationId}
+          />
+        </div>
+      )}
+
+      {isMobile && (
+        <ArtifactSidebar
+          variant="overlay"
+          isOpen={openArtifact !== null}
+          onClose={handleCloseArtifact}
+          artifactId={openArtifact?.id ?? null}
+          toolName={openArtifact?.toolName}
+          conversationId={conversationId}
+        />
+      )}
+    </div>
+  );
+}

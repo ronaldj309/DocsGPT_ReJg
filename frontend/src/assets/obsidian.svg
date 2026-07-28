@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- Obsidian-inspired gem mark (purple) -->
+  <path
+    d="M12 2.2 4.4 7.1v9.8L12 21.8l7.6-4.9V7.1L12 2.2Z"
+    fill="#7C3AED"
+  />
+  <path
+    d="M12 2.2 4.4 7.1 12 12l7.6-4.9L12 2.2Z"
+    fill="#A78BFA"
+  />
+  <path
+    d="M4.4 7.1 12 12v9.8l-7.6-4.9V7.1Z"
+    fill="#6D28D9"
+  />
+  <path
+    d="M19.6 7.1 12 12v9.8l7.6-4.9V7.1Z"
+    fill="#5B21B6"
+  />
+</svg>

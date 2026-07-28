@@ -1,0 +1,1408 @@
+{
+  "language": "日本語",
+  "chat": "チャット",
+  "chats": "チャット",
+  "newChat": "新しいチャット",
+  "inputPlaceholder": "DocsGPTはどのようにお手伝いできますか？",
+  "tagline": "DocsGPTはGenAIを使用しています。重要な情報はソースで確認してください。",
+  "sourceDocs": "ソース",
+  "none": "なし",
+  "cancel": "キャンセル",
+  "help": "ヘルプ",
+  "emailUs": "メールを送る",
+  "documentation": "ドキュメント",
+  "manageAgents": "エージェント管理",
+  "teamAccess": {
+    "editor": "編集者",
+    "viewer": "閲覧者"
+  },
+  "notifications": {
+    "memberAddedTitle": "チームに追加されました",
+    "memberAddedBody": "{{role}}として{{team}}に追加されました",
+    "sharedTitle": "あなたに共有されました",
+    "sharedBody": "チームに{{type}}が共有されました: {{name}}（{{access}}）",
+    "sharedBodyNoName": "チームに{{type}}が共有されました（{{access}}）",
+    "dismiss": "閉じる"
+  },
+  "demo": [
+    {
+      "header": "DocsGPTについて学ぶ",
+      "query": "DocsGPTとは何ですか?"
+    },
+    {
+      "header": "ドキュメントを要約する",
+      "query": "現在のコンテキストを要約してください"
+    },
+    {
+      "header": "コードを書く",
+      "query": "APIリクエストのコードを/api/answerに書いてください。"
+    },
+    {
+      "header": "学習支援",
+      "query": "このコンテンツに対する可能な質問を書いてください"
+    }
+  ],
+  "auth": {
+    "signInToContinue": "続行するにはDocsGPTにサインインしてください",
+    "signInWithSSO": "SSOでサインイン",
+    "signInWith": "{{provider}}でサインイン",
+    "notAuthorized": "このアカウントにはこのワークスペースへのアクセス権がありません。別のアカウントでサインインするか、管理者にお問い合わせください。",
+    "accountDisabled": "アカウントが無効化されています。管理者にお問い合わせください。",
+    "signOut": "サインアウト",
+    "account": "アカウント"
+  },
+  "settings": {
+    "label": "設定",
+    "general": {
+      "label": "一般",
+      "selectTheme": "テーマを選択",
+      "light": "ライト",
+      "dark": "ダーク",
+      "selectLanguage": "言語を選択",
+      "chunks": "クエリごとに処理されるチャンク",
+      "prompt": "アクティブプロンプト",
+      "deleteAllLabel": "すべての会話を削除",
+      "deleteAllBtn": "すべて削除",
+      "addNew": "新規追加",
+      "convHistory": "会話履歴",
+      "none": "なし",
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "unlimited": "無制限",
+      "default": "デフォルト",
+      "add": "追加"
+    },
+    "sources": {
+      "title": "ここでは、利用可能なすべてのソースファイルとアップロードしたファイルを管理できます。",
+      "subtitle": "レスポンスを機能させるドキュメントとナレッジソースをアップロードして管理",
+      "label": "ソース",
+      "name": "ソース名",
+      "date": "ベクトル日付",
+      "type": "タイプ",
+      "tokenUsage": "トークン使用量",
+      "noData": "既存のソースがありません",
+      "searchPlaceholder": "検索...",
+      "addNew": "新規追加",
+      "addSource": "ソースを追加",
+      "addChunk": "チャンクを追加",
+      "preLoaded": "プリロード済み",
+      "private": "プライベート",
+      "sync": "同期",
+      "syncNow": "今すぐ同期",
+      "syncing": "同期中...",
+      "reingest": "再インデックス",
+      "ingestFailed": "インデックス作成に失敗しました",
+      "ingestProcessing": "インデックス作成中...",
+      "syncConfirmation": "\"{{sourceName}}\"を同期してもよろしいですか？これにより、コンテンツがクラウドストレージで更新され、個々のチャンクに加えた編集が上書きされる可能性があります。",
+      "syncFrequency": {
+        "never": "なし",
+        "daily": "毎日",
+        "weekly": "毎週",
+        "monthly": "毎月"
+      },
+      "actions": "アクション",
+      "view": "表示",
+      "wiki": {
+        "view": "Wikiを表示",
+        "empty": "このWikiにはまだページがありません。",
+        "selectPage": "ページを選択して内容を表示します。",
+        "edit": "編集",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "saving": "保存中…",
+        "saveFailed": "ページを保存できませんでした。もう一度お試しください。",
+        "forbidden": "このページを編集する権限がありません。",
+        "conflict": "このページは開いた後に変更されたため、再読み込みされました。あなたの編集内容は下にあります。再適用して、もう一度保存してください。",
+        "editPlaceholder": "Markdownでページを記述…",
+        "livingTitle": "リビングWiki。",
+        "livingExplainer": "エージェントが編集可能なソースです。エージェントの作業中にページが読み書きされ、デフォルトでエージェント検索ツールを通じてエージェントに公開されます。",
+        "livingExplainerEditable": "このソースを使用するすべてのエージェントが編集できます。",
+        "stamp": {
+          "editedBy": "{{who}}が編集",
+          "agent": "エージェント",
+          "human": "人間",
+          "you": "あなた",
+          "unknown": "不明",
+          "version": "v{{version}}"
+        },
+        "convert": {
+          "action": "Wikiに変換",
+          "title": "リビングWikiに変換",
+          "intro": "「{{name}}」を、エージェントが読み書きできる編集可能なページのリビングWikiに変換します。",
+          "introGeneric": "このソースを、エージェントが読み書きできる編集可能なページのリビングWikiに変換します。",
+          "costReparse": "ファイルは編集可能なページに再解析されます。特にPDFでは書式が簡略化されます。",
+          "costSkipped": "テキスト以外のファイル（画像、バイナリ）はスキップされます。",
+          "costIrreversible": "この操作は元に戻せません。以後はWikiページが正式な情報源になります。",
+          "confirm": "Wikiに変換",
+          "inProgress": "ファイルをWikiページに変換中…",
+          "summaryPages_one": "{{count}}ページを作成しました",
+          "summaryPages_other": "{{count}}ページを作成しました",
+          "summarySkipped_one": "{{count}}件のファイルをスキップしました",
+          "summarySkipped_other": "{{count}}件のファイルをスキップしました",
+          "skippedHeading": "スキップされたファイル",
+          "done": "完了",
+          "errors": {
+            "generic": "変換に失敗しました。もう一度お試しください。",
+            "forbidden": "このソースを変換する権限がありません。",
+            "conflict": "このソースはまだインデックス作成中です。完了してから変換してください。"
+          }
+        }
+      },
+      "graphrag": {
+        "badge": "GraphRAG",
+        "building": "グラフを構築中…",
+        "buildingPct": "グラフを構築中… {{pct}}%",
+        "enable": {
+          "action": "GraphRAGを有効にする",
+          "title": "GraphRAGを有効にする",
+          "intro": "「{{name}}」上にナレッジグラフを構築し、エージェントが関連するエンティティと関係をまたいで推論できるようにします。",
+          "introGeneric": "このソース上にナレッジグラフを構築し、エージェントが関連するエンティティと関係をまたいで推論できるようにします。",
+          "costExtraction": "このソースのチャンクに対してLLMを実行し、エンティティと関係を抽出します。",
+          "costCost": "チャンクごとに1回のLLM呼び出しを行うため、トークンを消費し、大きなソースでは時間がかかる場合があります。",
+          "estimate": "チャンクあたり約1回のLLM呼び出し · 合計約{{lo}}–{{hi}}トークン（入力と出力がおよそ半分ずつ）。出力はドキュメントのエンティティ密度によって変わります。",
+          "confirm": "GraphRAGを有効にする",
+          "inProgress": "グラフを構築中…",
+          "inProgressPct": "グラフを構築中… {{pct}}%",
+          "summaryNodes_one": "{{count}}件のエンティティ",
+          "summaryNodes_other": "{{count}}件のエンティティ",
+          "summaryEdges_one": "{{count}}件の関係",
+          "summaryEdges_other": "{{count}}件の関係",
+          "summaryChunks_one": "{{count}}件のチャンクを処理しました",
+          "summaryChunks_other": "{{count}}件のチャンクを処理しました",
+          "done": "完了",
+          "errors": {
+            "generic": "GraphRAGの有効化に失敗しました。もう一度お試しください。",
+            "forbidden": "このソースでGraphRAGを有効にする権限がありません。",
+            "conflict": "このソースはまだインデックス作成中です。完了してからGraphRAGを有効にしてください。"
+          }
+        },
+        "view": {
+          "action": "グラフを表示",
+          "title": "ナレッジグラフ",
+          "explainer": "ノードはエンティティ、エッジはその関係を表します。ノードをクリックすると、説明と抽出元のチャンクが表示されます。",
+          "stats": "{{nodes}}件のエンティティ · {{edges}}件の関係",
+          "empty": "グラフはまだありません。抽出が実行中の可能性があります。",
+          "selectNode": "ノードを選択すると詳細が表示されます。",
+          "linkedChunks": "リンクされたチャンク",
+          "noChunks": "このエンティティにリンクされたチャンクはありません。",
+          "close": "閉じる"
+        }
+      },
+      "testRetrieval": {
+        "action": "検索テスト",
+        "title": "検索テスト",
+        "subtitle": "実際の検索パイプラインを使用して、クエリが「{{name}}」から実際に取得するチャンクを確認します。",
+        "subtitleGeneric": "実際の検索パイプラインを使用して、クエリが実際に取得するチャンクを確認します。",
+        "queryPlaceholder": "このソースが回答できそうな質問を入力...",
+        "run": "実行",
+        "notSavedHint": "これらの設定はこのテストにのみ使用され、ソースには保存されません。恒久的に変更するにはソース設定で変更してください。",
+        "resultSummary": "{{total}}件のチャンクを取得 · {{retriever}}",
+        "latency": "{{ms}} ms",
+        "empty": "このクエリで取得されたチャンクはありません。",
+        "emptyWithThreshold": "スコアしきい値（{{threshold}}）以上のチャンクがありません。しきい値を下げると、惜しい候補を確認できます。",
+        "showMore": "チャンク全体を表示",
+        "showLess": "折りたたむ",
+        "noScore": "スコアなし",
+        "noScoreHint": "このリトリーバーは、比較可能なチャンクごとのスコアを生成せずにチャンクをランク付けします。",
+        "scoreKinds": {
+          "cosine_similarity": "類似度",
+          "l2_distance": "距離",
+          "rrf": "RRF"
+        },
+        "errors": {
+          "failed": "検索テストに失敗しました。もう一度お試しください。"
+        }
+      },
+      "editConfig": "ソース設定",
+      "shareWithTeam": "チームと共有",
+      "deleteWarning": "\"{{name}}\"を削除してもよろしいですか？",
+      "confirmDelete": "このファイルを削除してもよろしいですか？この操作は元に戻せません。",
+      "backToAll": "すべてのソースに戻る",
+      "chunks": "チャンク",
+      "noChunks": "チャンクが見つかりません",
+      "noChunksAlt": "チャンクが見つかりません",
+      "goToSources": "ソースへ移動",
+      "uploadNew": "新規アップロード",
+      "searchFiles": "ファイルを検索...",
+      "noResults": "結果が見つかりません",
+      "fileName": "名前",
+      "tokens": "トークン",
+      "size": "サイズ",
+      "fileAlt": "ファイル",
+      "folderAlt": "フォルダ",
+      "parentFolderAlt": "親フォルダ",
+      "menuAlt": "メニュー",
+      "tokensUnit": "トークン",
+      "editAlt": "編集",
+      "uploading": "アップロード中…",
+      "deleting": "削除中…",
+      "queued": "キュー: {{count}}",
+      "addFile": "ファイルを追加",
+      "uploadingFilesTitle": "ファイルをアップロード中...",
+      "deletingTitle": "削除中...",
+      "deleteDirectoryWarning": "ディレクトリ \"{{name}}\" とその内容をすべて削除してもよろしいですか？この操作は元に戻せません。",
+      "searchAlt": "検索",
+      "retrievalOptions": {
+        "title": "詳細設定",
+        "retrieval": {
+          "title": "検索",
+          "note": "これらの変更は即時に反映されます。再インデックスは不要です。",
+          "tag": "再インデックス不要",
+          "chunks": "取得するチャンク数（top-k）",
+          "scoreThreshold": "スコアしきい値",
+          "scoreThresholdPlaceholder": "なし",
+          "scoreThresholdHint": "この関連度スコア（0–1）を超えるチャンクのみを返します。高いほど厳格になります。",
+          "rephraseQuery": "検索前にクエリを言い換える",
+          "retriever": "リトリーバー",
+          "retrievers": {
+            "classic": "クラシック",
+            "hybrid": "ハイブリッド",
+            "graphrag": "GraphRAG"
+          },
+          "retrieverHint": "ハイブリッドはキーワード検索とベクトル検索を組み合わせます。GraphRAGはこのソース上にナレッジグラフを構築し、マルチホップの質問に対応します。",
+          "exposure": "検索の公開方法",
+          "exposures": {
+            "prefetch": "コンテキストに事前取得",
+            "agentic_tool": "オンデマンド検索ツール"
+          },
+          "exposureHint": "このソースをプロンプトに事前取得するか、エージェントがツールとして必要に応じて検索できるようにします。"
+        },
+        "prescreen": {
+          "enable": "LLMプリスクリーニングを有効にする",
+          "warning": "より多くの候補を取得し、LLMでフィルタリングします。クエリ時のレイテンシとコストが増加します。",
+          "candidateK": "取得する候補数",
+          "maxKeep": "保持する最大チャンク数",
+          "batchSize": "バッチサイズ",
+          "model": "モデル（任意）",
+          "modelPlaceholder": "デフォルトではリクエストのモデルを使用"
+        },
+        "graph": {
+          "title": "グラフ抽出",
+          "tag": "再インデックスで適用",
+          "extractionModel": "抽出モデル",
+          "extractionModelHint": "各チャンクからエンティティと関係を抽出するために使用するLLM。",
+          "defaultModel": "デフォルトモデルを使用",
+          "maxChunks": "抽出する最大チャンク数",
+          "maxChunksHint": "抽出に送信するチャンク数の上限を設定します。空欄の場合はインスタンスのデフォルトを使用します。",
+          "maxChunksPlaceholder": "デフォルト"
+        },
+        "chunking": {
+          "title": "チャンク分割",
+          "note": "インデックス作成時の設定です。変更にはソースの再インデックスが必要です。",
+          "tag": "再インデックスで適用",
+          "strategy": "チャンク分割戦略",
+          "strategies": {
+            "classic_chunk": "クラシック",
+            "recursive": "再帰",
+            "markdown": "Markdown",
+            "parent_child": "親 / 子",
+            "semantic": "セマンティック"
+          },
+          "maxTokens": "チャンクあたりの最大トークン数",
+          "minTokens": "チャンクあたりの最小トークン数",
+          "duplicateHeaders": "チャンク間でヘッダーを複製"
+        }
+      },
+      "configModal": {
+        "title": "ソース設定",
+        "subtitle": "「{{name}}」のチャンク分割と検索の方法を設定します。",
+        "subtitleGeneric": "このソースのチャンク分割と検索の方法を設定します。",
+        "save": "保存",
+        "saving": "保存中…",
+        "readOnly": "この共有ソースには閲覧のみのアクセス権があるため、設定を変更できません。",
+        "chunkingChangeHint": "チャンク分割の設定を変更しました。保存後、反映にはこのソースの再インデックスが必要です。",
+        "prescreenInvalidHint": "プリスクリーニングの値を確認してください。取得する候補数はチャンク数以上、保持するチャンク数は取得する候補数以下である必要があります。",
+        "reingestRequired": "変更を保存しました。変更したチャンク分割の設定は再インデックス後にのみ反映されます。今すぐ再インデックスしますか？",
+        "reingestLater": "後で",
+        "errors": {
+          "forbidden": "このソースの設定を編集する権限がありません。",
+          "saveFailed": "設定の保存に失敗しました。もう一度お試しください。"
+        }
+      }
+    },
+    "apiKeys": {
+      "label": "チャットボット",
+      "name": "名前",
+      "key": "APIキー",
+      "sourceDoc": "ソースドキュメント",
+      "createNew": "新規作成",
+      "noData": "既存のチャットボットはありません",
+      "deleteConfirmation": "APIキー '{{name}}' を削除してもよろしいですか？",
+      "description": "ここでチャットボットを作成・管理できます。チャットボットはウィジェットとしてウェブサイトに導入したり、アプリケーション内で使用したりすることができます。"
+    },
+    "analytics": {
+      "label": "分析",
+      "subtitle": "アカウント全体のメッセージ量、トークン使用量、ユーザーフィードバックを追跡",
+      "filterByChatbot": "チャットボットでフィルター",
+      "selectChatbot": "チャットボットを選択",
+      "filterOptions": {
+        "hour": "時間",
+        "last24Hours": "過去24時間",
+        "last7Days": "過去7日間",
+        "last15Days": "過去15日間",
+        "last30Days": "過去30日間"
+      },
+      "messages": "メッセージ",
+      "tokenUsage": "トークン使用量",
+      "userFeedback": "ユーザーフィードバック",
+      "filterPlaceholder": "フィルター",
+      "none": "なし",
+      "positiveFeedback": "肯定的なフィードバック",
+      "negativeFeedback": "否定的なフィードバック",
+      "groupBy": "グループ化",
+      "groupOptions": {
+        "total": "合計",
+        "model": "モデル別",
+        "agent": "エージェント別",
+        "source": "ソース別"
+      },
+      "includeSideChannel": "バックグラウンドトークン",
+      "promptTokens": "プロンプトトークン",
+      "generatedTokens": "生成トークン",
+      "scheduledRuns": "スケジュール実行",
+      "toolUsage": "ツール使用状況",
+      "completed": "完了",
+      "failed": "失敗",
+      "skipped": "スキップ",
+      "successful": "成功",
+      "stats": {
+        "messages": "メッセージ",
+        "tokens": "トークン",
+        "toolCalls": "ツール呼び出し",
+        "runSuccess": "実行成功率",
+        "feedback": "フィードバック"
+      }
+    },
+    "logs": {
+      "label": "ログ",
+      "subtitle": "APIコールと会話ログを表示・監視",
+      "filterByChatbot": "チャットボットでフィルター",
+      "selectChatbot": "チャットボットを選択",
+      "none": "なし",
+      "tableHeader": "API生成 / チャットボットの会話",
+      "searchPlaceholder": "ログを検索...",
+      "noLogs": "ログが見つかりません",
+      "levels": {
+        "all": "すべてのレベル",
+        "info": "情報",
+        "error": "エラー",
+        "warning": "警告"
+      },
+      "types": {
+        "all": "すべてのイベント",
+        "chat": "チャット",
+        "schedule": "スケジュール",
+        "webhook": "Webhook",
+        "workflow": "ワークフロー",
+        "system": "システム"
+      },
+      "detail": {
+        "agent": "エージェント",
+        "status": "ステータス",
+        "trigger": "トリガー",
+        "errorType": "エラータイプ",
+        "tokens": "トークン",
+        "duration": "所要時間",
+        "conversation": "会話",
+        "endpoint": "エンドポイント",
+        "instruction": "指示",
+        "response": "応答",
+        "output": "出力",
+        "error": "エラー",
+        "toolCalls": "ツール呼び出し",
+        "sources": "ソース",
+        "workflow": "ワークフロー",
+        "activity": "アクティビティ",
+        "steps": "ステップ",
+        "result": "結果"
+      }
+    },
+    "teams": {
+      "label": "チーム",
+      "subtitle": "チーム、メンバー、共有リソースを管理します。",
+      "newTeam": "新しいチーム",
+      "backToTeams": "チーム一覧に戻る",
+      "createTeam": "チームを作成",
+      "createTeamDescription": "チームに名前を付けてください。作成後にメンバーの追加やリソースの共有ができます。",
+      "editTeam": "編集",
+      "teamNamePlaceholder": "チーム名",
+      "descriptionLabel": "説明",
+      "descriptionPlaceholder": "このチームの目的は？（任意）",
+      "create": "作成",
+      "save": "保存",
+      "createTeamError": "チームを作成できませんでした。",
+      "noTeams": "チームはまだありません。",
+      "noDescription": "説明なし",
+      "memberCountOne": "{{count}}人のメンバー",
+      "memberCountOther": "{{count}}人のメンバー",
+      "sharedCount": "{{count}}件の共有",
+      "loadError": "チームの読み込みに失敗しました。",
+      "roleAdmin": "管理者",
+      "roleMember": "メンバー",
+      "sourceManual": "手動で追加",
+      "sourceSso": "SSO経由",
+      "sourceScim": "SCIM経由",
+      "teamsHeading": "あなたのチーム",
+      "selectTeamHint": "チームを選択して、メンバーと共有リソースを管理します。",
+      "selectTeamTitle": "チームが選択されていません",
+      "teamSubtitle": "このチームのメンバーと共有リソースを管理します。",
+      "deleteTeam": "チームを削除",
+      "deleteTeamConfirmation": "「{{name}}」を削除してもよろしいですか？この操作は元に戻せません。",
+      "members": "メンバー",
+      "addMember": "メンバーを追加",
+      "addMemberTitle": "メンバーを追加",
+      "addMemberDescription": "メールアドレスで招待します。相手は少なくとも一度サインインしている必要があります。",
+      "teamActions": "チームアクション",
+      "memberEmailLabel": "メンバーのメールアドレス",
+      "memberEmailPlaceholder": "name@example.com",
+      "memberRoleLabel": "ロール",
+      "add": "追加",
+      "remove": "削除",
+      "removeMemberConfirmation": "このメンバーをチームから削除しますか？",
+      "addMemberError": "メンバーの追加に失敗しました（チーム管理者のみ可能です）。",
+      "memberNotFound": "そのメールアドレスのユーザーが見つかりません。先に一度サインインしてもらう必要があります。",
+      "noMembers": "メンバーはまだいません。「メンバーを追加」からメールアドレスで招待してください。",
+      "roleChangeError": "ロールを変更できませんでした（最後の管理者は保護されています）。",
+      "removeMemberError": "メンバーを削除できませんでした。",
+      "deleteTeamError": "チームを削除できませんでした。",
+      "updateFailed": "更新に失敗しました",
+      "openTeamError": "チームの詳細を読み込めませんでした。",
+      "sharedResources": "共有リソース",
+      "sharedWithTeam": "このチームと共有中（{{count}}）",
+      "nothingShared": "まだ何も共有されていません。エージェント、ソース、プロンプト、ツールのメニューから共有できます。",
+      "unshare": "共有を解除",
+      "unshareError": "リソースの共有を解除できませんでした。",
+      "resourceType": {
+        "agent": "エージェント",
+        "source": "ソース",
+        "prompt": "プロンプト",
+        "tool": "ツール"
+      },
+      "share": {
+        "titleNamed": "「{{name}}」を共有",
+        "titleGeneric": "この{{type}}を共有",
+        "subtitle": "チームメンバーは使用でき、編集者は変更もできます。所有者はあなたのままです。",
+        "noTeams": "まだどのチームにも所属していません。設定 → チームで作成してください。",
+        "accessLevel": {
+          "viewer": "閲覧者",
+          "editor": "編集者"
+        },
+        "done": "完了",
+        "loadError": "現在の共有状況を読み込めませんでした。",
+        "shareError": "チームと共有できませんでした。",
+        "unshareError": "チームとの共有を解除できませんでした。",
+        "addPlaceholder": "ユーザーまたはチームを追加…",
+        "searchPlaceholder": "ユーザーまたはチームを追加…",
+        "noMatches": "ユーザーまたはチームが見つかりません。",
+        "peopleWithAccess": "アクセス権を持つユーザー",
+        "you": "あなた",
+        "owner": "所有者",
+        "teamsGroup": "チーム",
+        "peopleGroup": "ユーザー",
+        "teamLabel": "チーム",
+        "viaTeam": "{{team}}経由",
+        "removeAccess": "アクセス権を削除",
+        "access": "アクセス"
+      }
+    },
+    "tools": {
+      "label": "ツール",
+      "subtitle": "エージェントを強化するツールやインテグレーションを検索、接続、設定",
+      "searchPlaceholder": "検索...",
+      "addTool": "ツールを追加",
+      "noToolsFound": "ツールが見つかりません",
+      "selectToolSetup": "設定するツールを選択してください",
+      "settingsIconAlt": "設定アイコン",
+      "configureToolAria": "{{toolName}}を設定",
+      "toggleToolAria": "{{toolName}}を切り替え",
+      "manageTools": "ツールへ移動",
+      "edit": "編集",
+      "delete": "削除",
+      "reconnect": "再接続",
+      "shareWithTeam": "チームと共有",
+      "builtIn": "ビルトイン",
+      "authStatus": {
+        "connected": "接続済み",
+        "needsAuth": "要認証",
+        "configured": "設定済み"
+      },
+      "deleteWarning": "ツール \"{{toolName}}\" を削除してもよろしいですか？",
+      "unsavedChanges": "保存されていない変更があります。保存せずに離れると失われます。",
+      "leaveWithoutSaving": "保存せずに離れる",
+      "saveAndLeave": "保存して離れる",
+      "customName": "カスタム名",
+      "customNamePlaceholder": "カスタム名を入力（任意）",
+      "authentication": "認証",
+      "actions": "アクション",
+      "addAction": "アクションを追加",
+      "importSpec": "仕様をインポート",
+      "searchActions": "アクションを検索...",
+      "noActionsMatch": "検索に一致するアクションがありません",
+      "actionAlreadyExists": "この名前のアクションは既に存在します",
+      "noActionsFound": "アクションが見つかりません",
+      "url": "URL",
+      "urlPlaceholder": "URLを入力",
+      "method": "メソッド",
+      "description": "説明",
+      "descriptionPlaceholder": "説明を入力",
+      "bodyContentType": "ボディのコンテンツタイプ",
+      "headers": "ヘッダー",
+      "queryParameters": "クエリパラメータ",
+      "body": "ボディ",
+      "deleteActionWarning": "アクション \"{{name}}\" を削除してもよろしいですか？",
+      "backToAllTools": "すべてのツールに戻る",
+      "save": "保存",
+      "saving": "保存中...",
+      "saveFailed": "ツール設定の保存に失敗しました",
+      "fieldName": "フィールド名",
+      "fieldType": "フィールドタイプ",
+      "filledByLLM": "LLMによる入力",
+      "fieldDescription": "フィールドの説明",
+      "value": "値",
+      "addProperty": "プロパティを追加",
+      "propertyName": "新しいプロパティキー",
+      "add": "追加",
+      "cancel": "キャンセル",
+      "addNew": "新規追加",
+      "name": "名前",
+      "type": "タイプ",
+      "mcp": {
+        "addServer": "Add MCP Server",
+        "editServer": "Edit Server",
+        "reconnectServer": "サーバーに再接続",
+        "reenterCredentials": "接続をテストして更新するには、認証情報を再入力してください。",
+        "serverName": "Server Name",
+        "serverUrl": "Server URL",
+        "headerName": "Header Name",
+        "timeout": "Timeout (seconds)",
+        "testConnection": "Test Connection",
+        "testing": "Testing",
+        "saving": "Saving",
+        "save": "Save",
+        "cancel": "Cancel",
+        "noAuth": "No Authentication",
+        "oauthInProgress": "Waiting for OAuth completion...",
+        "oauthCompleted": "OAuth completed successfully",
+        "oauthPopupBlocked": "ブラウザによってポップアップがブロックされました。以下をクリックして認証してください:",
+        "openAuthPage": "認証ページを開く",
+        "authType": "Authentication Type",
+        "defaultServerName": "My MCP Server",
+        "authTypes": {
+          "none": "No Authentication",
+          "apiKey": "API Key",
+          "bearer": "Bearer Token",
+          "oauth": "OAuth",
+          "basic": "Basic Authentication"
+        },
+        "placeholders": {
+          "serverUrl": "https://api.example.com",
+          "apiKey": "Your secret API key",
+          "bearerToken": "Your secret token",
+          "username": "Your username",
+          "password": "Your password",
+          "oauthScopes": "OAuth scopes (comma separated)"
+        },
+        "errors": {
+          "nameRequired": "Server name is required",
+          "urlRequired": "Server URL is required",
+          "invalidUrl": "Please enter a valid URL",
+          "apiKeyRequired": "API key is required",
+          "tokenRequired": "Bearer token is required",
+          "usernameRequired": "Username is required",
+          "passwordRequired": "Password is required",
+          "testFailed": "Connection test failed",
+          "saveFailed": "Failed to save MCP server",
+          "oauthFailed": "OAuth process failed or was cancelled",
+          "oauthTimeout": "OAuth process timed out, please try again",
+          "timeoutRange": "Timeout must be between 1 and 300 seconds"
+        }
+      }
+    },
+    "devices": {
+      "label": "デバイス",
+      "subtitle": "エージェントがシェルコマンドで操作できるリモートマシンをペアリングします。",
+      "pair": "デバイスをペアリング",
+      "empty": "ペアリング済みのデバイスはありません。",
+      "revoke": "取り消し",
+      "edit": "編集",
+      "revokeWarning": "{{name}}を取り消しますか？CLIは切断されます。",
+      "approvalMode": "承認モード",
+      "approvalAsk": "毎回確認",
+      "approvalFull": "フルアクセス",
+      "online": "オンライン",
+      "offline": "オフライン",
+      "lastSeen": "最終接続: {{time}}",
+      "lastSeenLabel": "最終接続",
+      "seenAgo": "{{time}}前に確認",
+      "nameLabel": "デバイス名",
+      "descriptionLabel": "説明（エージェントに表示されます）",
+      "descriptionPlaceholder": "このマシンの用途は？",
+      "identity": "識別情報",
+      "access": "アクセス",
+      "connection": "接続",
+      "hostLabel": "ホスト",
+      "dangerZone": "危険ゾーン",
+      "approvalAskDescription": "実行前にすべてのコマンドを承認します。",
+      "approvalFullDescription": "安全のための拒否リストを除き、すべてのコマンドを確認なしで実行します。",
+      "fullAccessWarning": "フルアクセス: エージェントは確認なしでこのマシン上の任意のコマンドを実行できます。安全のための拒否リストは引き続き適用されます。",
+      "deviceIdLabel": "デバイスID",
+      "offlineHint": "接続されていません。マシン上で `docsgpt-cli host` を実行してオンラインにしてください。",
+      "dangerZoneDescription": "取り消すと、デバイス上のデーモンが停止し、ペアリングが解除されます。",
+      "auditTitle": "最近のアクティビティ",
+      "auditLoading": "読み込み中…",
+      "auditEmpty": "アクティビティはまだありません。",
+      "auditDecision": "判定",
+      "auditExit": "終了コード",
+      "auditDuration": "所要時間",
+      "pairing": {
+        "title": "リモートマシンをペアリング",
+        "subtitle": "リモートマシンで以下のコマンドを実行し、求められたらコードを入力してください。",
+        "formSubtitle": "新しいデバイスの名前、説明、承認モードを設定します。",
+        "nameLabel": "デバイス名（任意）",
+        "namePlaceholder": "例: edge-server",
+        "descriptionLabel": "説明（任意）",
+        "descriptionPlaceholder": "エージェントが適切なデバイスを選べるように表示されます。",
+        "fullAccessWarning": "フルアクセス: エージェントは確認なしでこのマシン上の任意のコマンドを実行できます。安全のための拒否リストは引き続き適用されます。",
+        "stepOne": "1. リモートマシンで次を実行:",
+        "installLink": "docsgpt-cliがない場合はインストール",
+        "stepTwo": "2. 求められたらこのコードを入力:",
+        "start": "コードを生成",
+        "starting": "処理中…",
+        "waitingForCli": "CLIがコードを使用するのを待機中…",
+        "cancel": "キャンセル"
+      }
+    },
+    "customModels": {
+      "label": "カスタムモデル",
+      "subtitle": "OpenAI 互換のモデルを自分で接続できます。",
+      "addModel": "モデルを追加",
+      "empty": "モデルが見つかりません",
+      "searchPlaceholder": "モデルを検索...",
+      "modalSubtitle": "OpenAI 互換のエンドポイントを接続できます (Mistral、Together、vLLM など)。",
+      "addTitle": "カスタムモデルを追加",
+      "editTitle": "カスタムモデルを編集",
+      "save": "保存",
+      "saving": "保存中",
+      "testConnection": "接続をテスト",
+      "testing": "テスト中",
+      "testSuccess": "接続に成功しました。",
+      "testHintNew": "接続テストを有効にするには、ベース URL、モデル ID、API キーを入力してください。",
+      "disabledBadge": "無効",
+      "deleteWarning": "カスタムモデル「{{modelName}}」を削除してもよろしいですか?",
+      "actionsMenuAria": "{{modelName}} のアクション",
+      "modelsGroup": {
+        "builtin": "DocsGPT モデル",
+        "user": "マイモデル"
+      },
+      "actions": {
+        "edit": "編集",
+        "delete": "削除"
+      },
+      "fields": {
+        "displayName": "表示名",
+        "modelId": "モデル ID",
+        "description": "説明",
+        "baseUrl": "ベース URL",
+        "apiKey": "API キー"
+      },
+      "placeholders": {
+        "displayName": "My Mistral",
+        "modelId": "例: mistral-large-latest",
+        "description": "説明 (任意)",
+        "baseUrl": "https://api.mistral.ai/v1",
+        "apiKey": "sk-...",
+        "apiKeyEdit": "既存のキーを保持する場合は空欄のまま"
+      },
+      "hints": {
+        "apiKeyEdit": "既存のキーを保持するには空欄のままにしてください。"
+      },
+      "capabilities": {
+        "title": "機能",
+        "contextWindowShort": "コンテキストウィンドウ",
+        "apiFlavor": "API プロトコル",
+        "apiFlavors": {
+          "chatCompletions": "Chat Completions",
+          "responses": "Responses"
+        },
+        "reasoningEffort": "推論の強度",
+        "reasoningEfforts": {
+          "default": "プロバイダーのデフォルト"
+        },
+        "chips": {
+          "tools": "ツール",
+          "structuredOutput": "構造化出力",
+          "images": "画像"
+        }
+      },
+      "errors": {
+        "displayNameRequired": "表示名は必須です",
+        "modelIdRequired": "モデル ID は必須です",
+        "baseUrlRequired": "ベース URL は必須です",
+        "baseUrlScheme": "ベース URL は http:// または https:// で始まる必要があります",
+        "baseUrlInvalid": "有効な URL を入力してください",
+        "apiKeyRequired": "API キーは必須です",
+        "contextWindowRange": "コンテキストウィンドウは 1,000 から 10,000,000 の範囲で指定してください",
+        "saveFailed": "カスタムモデルの保存に失敗しました",
+        "testFailed": "接続テストに失敗しました"
+      }
+    },
+    "scrollTabsLeft": "タブを左にスクロール",
+    "tabsAriaLabel": "設定タブ",
+    "scrollTabsRight": "タブを右にスクロール"
+  },
+  "modals": {
+    "uploadDoc": {
+      "label": "新しい文書をアップロードする",
+      "select": "ドキュメントを DocsGPT にアップロードする方法を選択します",
+      "selectSource": "ソースを追加する方法を選択してください",
+      "selectedFiles": "選択されたファイル",
+      "noFilesSelected": "ファイルが選択されていません",
+      "file": "デバイスからアップロード",
+      "back": "戻る",
+      "wait": "お待ちください ...",
+      "remote": "ウェブサイトから収集する",
+      "start": "チャットを開始する",
+      "name": "名前",
+      "choose": "ファイルを選択",
+      "info": "25MBまでの.pdf、.txt、.rst、.csv、.xlsx、.docx、.md、.html、.epub、.json、.pptx、.zipファイルをアップロードしてください",
+      "uploadedFiles": "アップロードされたファイル",
+      "cancel": "キャンセル",
+      "train": "トレーニング",
+      "create": "作成",
+      "link": "リンク",
+      "urlLink": "URLリンク",
+      "repoUrl": "リポジトリURL",
+      "reddit": {
+        "id": "クライアントID",
+        "secret": "クライアントシークレット",
+        "agent": "ユーザーエージェント",
+        "searchQueries": "検索クエリ",
+        "numberOfPosts": "投稿数",
+        "addQuery": "クエリを追加"
+      },
+      "drag": {
+        "title": "添付ファイルをここにドロップ",
+        "description": "リリースして添付ファイルをアップロード"
+      },
+      "progress": {
+        "upload": "アップロード中",
+        "training": "アップロード中",
+        "completed": "アップロード完了",
+        "failed": "アップロード失敗",
+        "wait": "数分かかる場合があります",
+        "preparing": "アップロードを準備中",
+        "parsing": "ファイルを解析中...",
+        "embedding": "埋め込み処理中...",
+        "tokenLimit": "トークン制限を超えています。より小さいドキュメントをアップロードしてください",
+        "expandDetails": "アップロードの詳細を展開",
+        "collapseDetails": "アップロードの詳細を折りたたむ",
+        "dismiss": "アップロード通知を閉じる",
+        "uploadProgress": "アップロード進行状況 {{progress}}%",
+        "clear": "クリア"
+      },
+      "showAdvanced": "詳細オプションを表示",
+      "hideAdvanced": "詳細オプションを非表示",
+      "ingestors": {
+        "local_file": {
+          "label": "ファイルをアップロード",
+          "heading": "新しいドキュメントをアップロード"
+        },
+        "crawler": {
+          "label": "クローラー",
+          "heading": "Webクローラーでコンテンツを追加"
+        },
+        "url": {
+          "label": "リンク",
+          "heading": "URLからコンテンツを追加"
+        },
+        "github": {
+          "label": "GitHub",
+          "heading": "GitHubからコンテンツを追加"
+        },
+        "reddit": {
+          "label": "Reddit",
+          "heading": "Redditからコンテンツを追加"
+        },
+        "google_drive": {
+          "label": "Google Drive",
+          "heading": "Google Driveからアップロード"
+        },
+        "s3": {
+          "label": "Amazon S3",
+          "heading": "Amazon S3からコンテンツを追加"
+        },
+        "share_point": {
+          "label": "SharePoint",
+          "heading": "SharePointからアップロード"
+        },
+        "confluence": {
+          "label": "Confluence",
+          "heading": "Confluenceからアップロード"
+        },
+        "wiki": {
+          "label": "新しいWiki",
+          "heading": "リビングWikiを作成"
+        }
+      },
+      "connectors": {
+        "auth": {
+          "connectedUser": "接続されたユーザー",
+          "authFailed": "認証に失敗しました",
+          "authUrlFailed": "認証URLの取得に失敗しました",
+          "popupBlocked": "認証ウィンドウを開けませんでした。ポップアップを許可してください。",
+          "authCancelled": "認証がキャンセルされました",
+          "connectedAs": "{{email}}として接続",
+          "disconnect": "切断"
+        },
+        "googleDrive": {
+          "connect": "Google Driveに接続",
+          "sessionExpired": "セッションが期限切れです。Google Driveに再接続してください。",
+          "sessionExpiredGeneric": "セッションが期限切れです。アカウントに再接続してください。",
+          "validateFailed": "セッションの検証に失敗しました。再接続してください。",
+          "noSession": "有効なセッションが見つかりません。Google Driveに再接続してください。",
+          "noAccessToken": "アクセストークンが利用できません。Google Driveに再接続してください。",
+          "pickerFailed": "ファイルピッカーを開けませんでした。もう一度お試しください。",
+          "selectedFiles": "選択されたファイル",
+          "selectFiles": "ファイルを選択",
+          "loading": "読み込み中...",
+          "noFilesSelected": "ファイルまたはフォルダが選択されていません",
+          "folders": "フォルダ",
+          "files": "ファイル",
+          "remove": "削除",
+          "folderAlt": "フォルダ",
+          "fileAlt": "ファイル"
+        },
+        "sharePoint": {
+          "connect": "SharePointに接続",
+          "sessionExpired": "セッションが期限切れです。SharePointに再接続してください。",
+          "sessionExpiredGeneric": "セッションが期限切れです。アカウントに再接続してください。",
+          "validateFailed": "セッションの検証に失敗しました。再接続してください。",
+          "noSession": "有効なセッションが見つかりません。SharePointに再接続してください。",
+          "noAccessToken": "アクセストークンが利用できません。SharePointに再接続してください。",
+          "pickerFailed": "ファイルピッカーを開けませんでした。もう一度お試しください。",
+          "selectedFiles": "選択されたファイル",
+          "selectFiles": "ファイルを選択",
+          "loading": "読み込み中...",
+          "noFilesSelected": "ファイルまたはフォルダが選択されていません",
+          "folders": "フォルダ",
+          "files": "ファイル",
+          "remove": "削除",
+          "folderAlt": "フォルダ",
+          "fileAlt": "ファイル"
+        }
+      }
+    },
+    "createAPIKey": {
+      "label": "新しいAPIキーを作成",
+      "apiKeyName": "APIキー名",
+      "chunks": "クエリごとに処理されるチャンク",
+      "prompt": "アクティブプロンプトを選択",
+      "sourceDoc": "ソースドキュメント",
+      "create": "作成"
+    },
+    "saveKey": {
+      "note": "キーを保存してください",
+      "disclaimer": "キーが表示されるのはこのときだけです。",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "confirm": "キーを保存しました",
+      "apiKeyLabel": "API Key"
+    },
+    "deleteConv": {
+      "confirm": "すべての会話を削除してもよろしいですか?",
+      "delete": "削除"
+    },
+    "shareConv": {
+      "label": "共有ページを作成して共有する",
+      "note": "ソースドキュメント、個人情報、および以降の会話は非公開のままになります",
+      "create": "作成",
+      "option": "ユーザーがより多くのクエリを実行できるようにします。"
+    },
+    "searchConversations": {
+      "searchPlaceholder": "会話を検索",
+      "noResults": "結果が見つかりません",
+      "loading": "読み込み中..."
+    },
+    "configTool": {
+      "title": "ツール設定",
+      "type": "タイプ",
+      "apiKeyLabel": "APIキー / OAuth",
+      "apiKeyPlaceholder": "APIキー / OAuthを入力してください",
+      "addButton": "ツールを追加",
+      "closeButton": "閉じる",
+      "customNamePlaceholder": "Enter custom name (optional)"
+    },
+    "prompts": {
+      "addPrompt": "プロンプトを追加",
+      "addDescription": "カスタムプロンプトを追加して DocsGPT に保存します",
+      "editPrompt": "プロンプトを編集",
+      "editDescription": "カスタムプロンプトを編集して DocsGPT に保存します",
+      "viewPrompt": "プロンプトを表示",
+      "viewDescription": "組み込みプロンプトは編集できません。複製して編集可能なコピーを作成してください。",
+      "duplicate": "複製",
+      "duplicatePrompt": "プロンプトを複製",
+      "duplicateDescription": "「{{name}}」のコピーを編集中です。自分のプロンプトとして保存してください",
+      "promptName": "プロンプト名",
+      "promptText": "プロンプトのテキスト",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "nameExists": "この名前はすでに存在します",
+      "deleteConfirmation": "プロンプト『{{name}}』を削除してもよろしいですか？",
+      "placeholderText": "ここにプロンプトのテキストを入力してください…",
+      "addExamplePlaceholder": "このテキストを要約してください：",
+      "variablesLabel": "変数",
+      "variablesSubtext": "クリックしてプロンプトに挿入",
+      "variablesDescription": "クリックしてプロンプトに挿入",
+      "systemVariables": "システム変数",
+      "toolVariables": "ツール変数",
+      "systemVariablesDropdownLabel": "System Variables",
+      "systemVariableOptions": {
+        "sourceContent": "Sources content",
+        "sourceSummaries": "Alias for content (backward compatible)",
+        "sourceDocuments": "Document objects list",
+        "sourceCount": "Number of retrieved documents",
+        "systemDate": "Current date (YYYY-MM-DD)",
+        "systemTime": "Current time (HH:MM:SS)",
+        "systemTimestamp": "ISO 8601 timestamp",
+        "systemRequestId": "Unique request identifier",
+        "systemUserId": "Current user ID",
+        "artifactsLookup": "IDによるアーティファクトメタデータ"
+      },
+      "learnAboutPrompts": "プロンプトについて学ぶ →",
+      "publicPromptEditDisabled": "公開プロンプトは編集できません",
+      "promptTypePublic": "公開",
+      "promptTypePrivate": "非公開"
+    },
+    "chunk": {
+      "add": "チャンクを追加",
+      "edit": "編集",
+      "title": "タイトル",
+      "enterTitle": "タイトルを入力",
+      "bodyText": "本文",
+      "promptText": "プロンプトテキスト",
+      "save": "保存",
+      "close": "閉じる",
+      "cancel": "キャンセル",
+      "delete": "削除",
+      "deleteConfirmation": "このチャンクを削除してもよろしいですか？"
+    },
+    "addAction": {
+      "title": "New Action",
+      "actionNamePlaceholder": "Action Name",
+      "invalidFormat": "Invalid function name format. Use only letters, numbers, underscores, and hyphens.",
+      "formatHelp": "Use only letters, numbers, underscores, and hyphens (e.g., `get_data`, `send_report`, etc.)",
+      "addButton": "Add"
+    },
+    "agentDetails": {
+      "title": "Access Details",
+      "publicLink": "Public Link",
+      "apiKey": "API Key",
+      "webhookUrl": "Webhook URL",
+      "generate": "Generate",
+      "test": "Test",
+      "learnMore": "Learn more"
+    },
+    "importSpec": {
+      "title": "API仕様のインポート",
+      "description": "OpenAPI 3.x または Swagger 2.0 の仕様ファイルをアップロードして、アクションを自動生成します。",
+      "dropzoneText": "クリックしてアップロード、またはドラッグ＆ドロップ",
+      "supportedFormats": "JSON または YAML 形式",
+      "invalidFileType": "無効なファイル形式です。JSON または YAML ファイルをアップロードしてください。",
+      "parseError": "仕様の解析に失敗しました。ファイル形式を確認してください。",
+      "version": "バージョン",
+      "baseUrl": "ベースURL",
+      "actionsFound": "{{count}} 件のアクションが見つかりました",
+      "selectAll": "すべて選択",
+      "deselectAll": "すべて解除",
+      "cancel": "キャンセル",
+      "parse": "解析",
+      "import": "インポート ({{count}})"
+    },
+    "importAgent": {
+      "title": "Import agent from YAML",
+      "description": "Upload an agent YAML file. Sources and tools are matched to your account; anything missing can be mapped or created in the next step. A new agent is imported as a draft; re-importing updates the matching agent and keeps its current status.",
+      "dropzoneText": "Click to upload or drag and drop a .yaml file",
+      "invalidFileType": "Only .yaml or .yml files are supported",
+      "readError": "Could not read this agent file",
+      "importError": "Import failed",
+      "willCreate": "Creates a new agent.",
+      "willUpdate": "Updates an existing agent (matched by {{matchedBy}}).",
+      "sources": "Sources",
+      "tools": "Tools",
+      "models": "Models",
+      "sourceMatched": "{{name}}: using your existing source",
+      "sourceMissing": "{{name}}: not found",
+      "leaveUnattached": "Leave unattached",
+      "toolBuiltin": "{{type}}: built-in",
+      "toolReuse": "{{name}}: reusing your existing tool",
+      "toolUnavailable": "{{type}}: not available on this instance, will be skipped",
+      "toolCreate": "{{name}}: will be created",
+      "secretPlaceholder": "{{field}} (leave blank to skip this tool)",
+      "modelCustom": "{{name}}: custom model",
+      "apiKeyPlaceholder": "API key (leave blank to skip this model)",
+      "warningsTitle": "Agent imported as a draft. Some items need your attention:",
+      "warningsTitlePublished": "Your live agent was updated. Some items need your attention:",
+      "cancel": "Cancel",
+      "review": "Review",
+      "import": "Import",
+      "continueToAgent": "Continue to agent"
+    }
+  },
+  "sharedConv": {
+    "subtitle": "作成者",
+    "button": "DocsGPT を始める",
+    "meta": "DocsGPT は GenAI を使用しています、情報源を使用して重要情報を確認してください。"
+  },
+  "convTile": {
+    "share": "共有",
+    "delete": "削除",
+    "rename": "名前変更",
+    "deleteWarning": "この会話を削除してもよろしいですか？"
+  },
+  "pagination": {
+    "rowsPerPage": "1ページあたりの行数",
+    "pageOf": "ページ {{currentPage}} / {{totalPages}}",
+    "firstPage": "最初のページ",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ",
+    "lastPage": "最後のページ"
+  },
+  "conversation": {
+    "copy": "コピー",
+    "copied": "コピー済み",
+    "speak": "読み上げ",
+    "answer": "回答",
+    "edit": {
+      "update": "更新",
+      "cancel": "キャンセル",
+      "placeholder": "更新されたクエリを入力..."
+    },
+    "sources": {
+      "title": "ソース",
+      "text": "ソーステキスト",
+      "link": "ソースリンク",
+      "view_more": "さらに{{count}}個のソース",
+      "noSourcesAvailable": "利用可能なソースがありません"
+    },
+    "attachments": {
+      "attach": "添付",
+      "remove": "添付ファイルを削除"
+    },
+    "retry": "再試行",
+    "reasoning": "推論",
+    "wikiWrite": {
+      "edited": "Wikiを編集",
+      "create": "Wikiページを作成",
+      "str_replace": "Wikiページを編集",
+      "insert": "Wikiページを編集",
+      "delete": "Wikiページを削除",
+      "rename": "Wikiページの名前を変更",
+      "failed": "失敗"
+    }
+  },
+  "agents": {
+    "title": "エージェント",
+    "edit": "編集",
+    "description": "指示、追加知識、スキルの組み合わせを含むDocsGPTのカスタムバージョンを発見して作成します",
+    "newAgent": "新しいエージェント",
+    "importAgent": "Import",
+    "exportAgent": "Export as YAML",
+    "shareWithTeam": "チームと共有",
+    "backToAll": "すべてのエージェントに戻る",
+    "pageHeader": {
+      "crumbs": {
+        "agents": "エージェント"
+      },
+      "tabs": {
+        "overview": "概要",
+        "logs": "ログ",
+        "schedules": "スケジュール"
+      },
+      "fallbackName": "無題のエージェント",
+      "subnavAriaLabel": "エージェントのサブナビゲーション"
+    },
+    "searchPlaceholder": "検索...",
+    "noSearchResults": "エージェントが見つかりません",
+    "tryDifferentSearch": "別の検索語をお試しください",
+    "filters": {
+      "all": "すべて",
+      "byDocsGPT": "DocsGPT提供",
+      "byMe": "自分の",
+      "team": "チーム",
+      "shared": "共有された"
+    },
+    "teamBadge": {
+      "editor": "編集者",
+      "viewer": "閲覧者"
+    },
+    "sections": {
+      "template": {
+        "title": "DocsGPT提供",
+        "description": "DocsGPTが提供するエージェント",
+        "emptyState": "テンプレートエージェントが見つかりません。"
+      },
+      "user": {
+        "title": "自分のエージェント",
+        "description": "あなたが作成または公開したエージェント",
+        "emptyState": "まだ作成されたエージェントがありません。"
+      },
+      "team": {
+        "title": "チーム",
+        "description": "チームメイトが共有したエージェント",
+        "emptyState": "チームと共有されたエージェントはまだありません。"
+      },
+      "shared": {
+        "title": "共有されたエージェント",
+        "description": "公開リンクを使用してインポートされたエージェント",
+        "emptyState": "共有エージェントが見つかりません。"
+      }
+    },
+    "form": {
+      "headings": {
+        "new": "新しいエージェント",
+        "edit": "エージェントを編集",
+        "draft": "新しいエージェント（下書き）"
+      },
+      "buttons": {
+        "publish": "公開",
+        "save": "保存",
+        "saveDraft": "下書きを保存",
+        "cancel": "キャンセル",
+        "delete": "削除",
+        "logs": "ログ",
+        "schedules": "スケジュール",
+        "accessDetails": "アクセス詳細",
+        "add": "追加",
+        "moreActions": "その他のアクション"
+      },
+      "sections": {
+        "meta": "メタ",
+        "source": "ソース",
+        "prompt": "プロンプト",
+        "tools": "ツール",
+        "agentType": "エージェントタイプ",
+        "models": "モデル",
+        "advanced": "詳細設定",
+        "preview": "プレビュー"
+      },
+      "placeholders": {
+        "agentName": "エージェント名",
+        "describeAgent": "エージェントを説明してください",
+        "selectSources": "ソースを選択",
+        "chunksPerQuery": "クエリごとのチャンク数",
+        "selectType": "タイプを選択",
+        "selectTools": "ツールを選択",
+        "selectModels": "このエージェントのモデルを選択",
+        "selectDefaultModel": "デフォルトモデルを選択",
+        "enterTokenLimit": "トークン制限を入力",
+        "enterRequestLimit": "リクエスト制限を入力"
+      },
+      "sourcePopup": {
+        "title": "ソースを選択",
+        "searchPlaceholder": "ソースを検索...",
+        "noOptionsMessage": "利用可能なソースがありません"
+      },
+      "toolsPopup": {
+        "title": "ツールを選択",
+        "searchPlaceholder": "ツールを検索...",
+        "noOptionsMessage": "利用可能なツールがありません",
+        "groupBuiltin": "ビルトイン",
+        "groupDefault": "デフォルト",
+        "groupCustom": "カスタム"
+      },
+      "modelsPopup": {
+        "title": "モデルを選択",
+        "searchPlaceholder": "モデルを検索...",
+        "noOptionsMessage": "利用可能なモデルがありません"
+      },
+      "upload": {
+        "clickToUpload": "クリックしてアップロード",
+        "dragAndDrop": " またはドラッグ＆ドロップ"
+      },
+      "agentTypes": {
+        "classic": "クラシック",
+        "react": "ReAct"
+      },
+      "labels": {
+        "defaultModel": "デフォルトモデル"
+      },
+      "advanced": {
+        "jsonSchema": "JSON応答スキーマ",
+        "jsonSchemaDescription": "構造化された出力形式を適用するためのJSONスキーマを定義します",
+        "validJson": "有効なJSON",
+        "invalidJson": "無効なJSON - 保存を有効にするには修正してください",
+        "tokenLimiting": "トークン制限",
+        "tokenLimitingDescription": "このエージェントが使用できる1日の合計トークン数を制限します",
+        "requestLimiting": "リクエスト制限",
+        "requestLimitingDescription": "このエージェントに対して行える1日の合計リクエスト数を制限します",
+        "systemPromptOverride": "プロンプトの上書きを許可",
+        "systemPromptOverrideDescription": "v1 API呼び出し元がこのエージェントのシステムプロンプトを置き換えることを許可します"
+      },
+      "preview": {
+        "publishedPreview": "公開されたエージェントはここでプレビューできます"
+      },
+      "dangerZone": {
+        "heading": "危険ゾーン",
+        "description": "このエージェントを削除すると元に戻せません。すべてのスケジュールと実行履歴も削除されます。",
+        "deleteButton": "エージェントを削除"
+      },
+      "externalKb": "外部KB"
+    },
+    "logs": {
+      "title": "エージェントログ",
+      "lastUsedAt": "最終使用日時",
+      "noUsageHistory": "使用履歴がありません",
+      "tableHeader": "エージェントエンドポイントログ"
+    },
+    "schedules": {
+      "title": "エージェントスケジュール",
+      "heading": "スケジュール",
+      "newRecurring": "新しいスケジュール",
+      "closeForm": "フォームを閉じる",
+      "edit": "編集",
+      "recurring": "定期",
+      "oneTime": "1回限りのタスク",
+      "noRecurring": "定期スケジュールはまだありません。",
+      "noOneTime": "1回限りのタスクはまだありません。",
+      "pause": "一時停止",
+      "resume": "再開",
+      "runNow": "今すぐ実行",
+      "delete": "削除",
+      "deleteConfirm": "このスケジュールを削除しますか？実行履歴も削除されます。この操作は元に戻せません。",
+      "cancel": "キャンセル",
+      "showRuns": "実行履歴を表示",
+      "hideRuns": "実行履歴を非表示",
+      "modal": {
+        "titleCreate": "新しいスケジュール",
+        "titleEdit": "スケジュールを編集",
+        "namePlaceholder": "タスク名",
+        "frequency": {
+          "once": "1回",
+          "daily": "毎日",
+          "weekly": "毎週",
+          "monthly": "毎月",
+          "yearly": "毎年"
+        },
+        "on": "実行日",
+        "at": "時刻",
+        "pickDate": "日付を選択",
+        "timezone": "タイムゾーン",
+        "timezonePlaceholder": "タイムゾーンを選択",
+        "timezoneSearchPlaceholder": "タイムゾーンを検索…",
+        "timezoneEmpty": "タイムゾーンが見つかりません。",
+        "instructionsLabel": "指示",
+        "instructionsPlaceholder": "プロンプトを入力してください。",
+        "create": "タスクを作成",
+        "save": "変更を保存",
+        "errors": {
+          "instructionRequired": "指示は必須です。",
+          "runAtInPast": "未来の日時を選択してください。"
+        },
+        "days": {
+          "mon": "月",
+          "tue": "火",
+          "wed": "水",
+          "thu": "木",
+          "fri": "金",
+          "sat": "土",
+          "sun": "日"
+        },
+        "months": {
+          "jan": "1月",
+          "feb": "2月",
+          "mar": "3月",
+          "apr": "4月",
+          "may": "5月",
+          "jun": "6月",
+          "jul": "7月",
+          "aug": "8月",
+          "sep": "9月",
+          "oct": "10月",
+          "nov": "11月",
+          "dec": "12月"
+        }
+      }
+    },
+    "shared": {
+      "notFound": "エージェントが見つかりません。エージェントが共有されていることを確認してください。"
+    },
+    "preview": {
+      "testMessage": "ここでエージェントをテストできます。公開されたエージェントは会話で使用できます。"
+    },
+    "deleteConfirmation": "このエージェントを削除してもよろしいですか？",
+    "folders": {
+      "newFolder": "新しいフォルダ",
+      "createFolder": "フォルダを作成",
+      "folderName": "フォルダ名",
+      "rename": "名前を変更",
+      "delete": "削除",
+      "deleteConfirm": "このフォルダを削除してもよろしいですか？フォルダ内のエージェントは移動されます。",
+      "empty": "このフォルダは空です",
+      "moveToFolder": "フォルダに移動",
+      "moveTo": "移動",
+      "move": "移動",
+      "noFolder": "フォルダなし (ルート)",
+      "backToRoot": "戻る",
+      "currentFolder": "このフォルダ",
+      "noSubfolders": "サブフォルダなし",
+      "noFolders": "フォルダがありません"
+    }
+  },
+  "components": {
+    "fileUpload": {
+      "clickToUpload": "Click to upload or drag and drop",
+      "dropFiles": "Drop the files here",
+      "fileTypes": "PNG, JPG, JPEG up to",
+      "sizeLimitUnit": "MB",
+      "fileSizeError": "File exceeds {{size}}MB limit"
+    }
+  },
+  "pageNotFound": {
+    "title": "404",
+    "message": "The page you are looking for does not exist.",
+    "goHome": "Go Back Home"
+  },
+  "filePicker": {
+    "searchPlaceholder": "ファイルとフォルダを検索...",
+    "itemsSelected": "{{count}} 件選択済み",
+    "name": "名前",
+    "lastModified": "最終更新日",
+    "size": "サイズ",
+    "myFiles": "マイファイル",
+    "sharedWithMe": "共有アイテム",
+    "loadingMore": "さらに読み込み中..."
+  },
+  "actionButtons": {
+    "openNewChat": "新しいチャットを開く",
+    "share": "共有"
+  },
+  "mermaid": {
+    "downloadOptions": "ダウンロードオプション",
+    "viewCode": "コードを表示",
+    "decreaseZoom": "ズームアウト",
+    "resetZoom": "ズームをリセット",
+    "increaseZoom": "ズームイン"
+  },
+  "navigation": {
+    "agents": "エージェント"
+  },
+  "teams": {
+    "switcher": {
+      "ariaLabel": "チームを切り替え",
+      "personal": "個人アカウント",
+      "personalSubtitle": "個人ワークスペース",
+      "roleAdmin": "管理者",
+      "roleMember": "メンバー",
+      "manageTeam": "チームを管理",
+      "createTeam": "チームを作成"
+    }
+  },
+  "notification": {
+    "ariaLabel": "通知",
+    "closeAriaLabel": "通知を閉じる"
+  },
+  "prompts": {
+    "textAriaLabel": "プロンプトテキスト"
+  }
+}

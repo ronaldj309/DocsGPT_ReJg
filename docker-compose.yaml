@@ -1,0 +1,4 @@
+# DocsGPT_ReJg — run from this folder: docker compose up -d --build
+name: docsgpt-rejg
+include:
+  - path: deployment/docker-compose.yaml
