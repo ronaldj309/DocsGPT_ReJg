@@ -57,7 +57,7 @@ openapi3-parser==1.1.22
 opentelemetry-distro>=0.50b0,<1
 opentelemetry-exporter-otlp>=1.29.0,<2
 opentelemetry-instrumentation-celery>=0.50b0,<1
-opentelemetry-instrumentation-flask>=0.50b0,<1
+opentelemetry-instrumentation-flask>=0.65b0,<1
 opentelemetry-instrumentation-logging>=0.50b0,<1
 opentelemetry-instrumentation-psycopg>=0.50b0,<1
 opentelemetry-instrumentation-redis>=0.50b0,<1
