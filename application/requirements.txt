@@ -61,7 +61,7 @@ opentelemetry-instrumentation-flask>=0.50b0,<1
 opentelemetry-instrumentation-logging>=0.50b0,<1
 opentelemetry-instrumentation-psycopg>=0.50b0,<1
 opentelemetry-instrumentation-redis>=0.50b0,<1
-opentelemetry-instrumentation-requests>=0.50b0,<1
+opentelemetry-instrumentation-requests>=0.65b0,<1
 opentelemetry-instrumentation-sqlalchemy>=0.50b0,<1
 opentelemetry-instrumentation-starlette>=0.50b0,<1
 orjson==3.11.7
